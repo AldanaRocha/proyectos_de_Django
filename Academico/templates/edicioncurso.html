@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}  Gestion de Curso {% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4 offset-md-4">
+        <h1>Edición de Curso</h1>
+      <div class="card">
+         <div class="card-body">
+            <form action="/editarcurso/" method="POST">{% csrf_token %}
+                <div class="form-group py-4">
+                    <input type="text " id="textCod" name="textCod" value ="{{curso.codigo}}" class="form-control" placeholder="Ingrese el código aquí" minlength="6" maxlength="6" readonly required >         
+               </div>
+                <div class="form-group">
+
+                    <input type="text " id="textNombre" name="textNombre" value= "{{curso.nombre}}"  class="form-control" placeholder="Ingrese el nombre"  maxlength="30" required >
+               </div>
+
+               <div class="form-group py-4">
+
+                    <input type="text" id="numCred" name="numCred" value = "{{curso.creditos}}" class="form-control" minlength="1" maxlength="9" value="1"  required >
+
+                </div>
+                <div class="form-group py-4">
+                   <button type="submit"class="btn btn-success w-100 text-white">Guardar</button>
+                </div>
+            </form>
+         </div>
+    </div>
+</div>
+
+
+{% endblock %}

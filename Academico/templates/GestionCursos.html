@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Gestion de Cursos{% endblock %}
+{% block content %}
+
+<div class="row">
+    <div class="col-sm-12 col-md-6 col-lg-4 col-xl-4">
+     <h1>Gestión de Curso</h1>
+      <div class="card">
+         <div class="card-body">
+            <form action="/registrarcurso/" method="POST">{% csrf_token %}
+                <div class="form-group py-4">
+                    <input type="text " id="textCod" name="textCod" class="form-control" placeholder="Ingrese el código aquí" minlength="6" maxlength="6" required >         
+               </div>
+                <div class="form-group">
+
+                    <input type="text " id="textNombre" name="textNombre" class="form-control" placeholder="Ingrese el nombre"  maxlength="30" required >
+               </div>
+
+               <div class="form-group py-4">
+
+                    <input type="text" id="numCred" name="numCred" class="form-control" minlength="1" maxlength="9" value="1" required >
+
+                </div>
+                <div class="form-group py-4">
+                   <button type="submit"class="btn btn-success w-100 text-white">Guardar</button>
+                </div>
+            </form>
+         </div>
+
+      </div>
+    </div>
+
+
+    <div class="col-sm-12 col-md-6 col-lg-8 col-xl-8">
+        <h1>Listado de Cursos</h1>
+        <div class="table-resonsive py-2">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Créditos</th>
+                        <th colspan="2">Opciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in cursos %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{c.codigo}}</td>
+                        <td>{{c.nombre}}</td>
+                        <td>{{c.creditos}}</td>
+                        <td><a href="edicioncurso/{{c.codigo}}" class="btn btn-primary">Editar</a></td>
+                        <td><a href="eliminacioncurso/{{c.codigo}}" class="btn btn-primary btneliminacion">Eliminar</a></td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
